@@ -7,6 +7,7 @@ import ProfileSettings from '../../../components/common/ProfileSettings';
 import { useLocation } from 'react-router-dom';
 import Tools from '../components/Tools';
 import Rewards from '../components/Rewards';
+import { API_BASE_URL } from '../../../config';
 
 const StudentDashboard = () => {
   const navigate = useNavigate();
@@ -172,7 +173,7 @@ const StudentDashboard = () => {
                     <div key={subject.id} className="col-12 mb-4">
                       <div className="glass-panel p-4 cursor-pointer subject-card d-flex align-items-center" onClick={() => handleSubjectClick(subject)} style={{ cursor: 'pointer', transition: 'all 0.2s ease-in-out', minHeight: '140px' }} onMouseOver={e => {e.currentTarget.style.transform='scale(1.02)'; e.currentTarget.style.boxShadow='0 10px 25px rgba(0,0,0,0.1)'}} onMouseOut={e => {e.currentTarget.style.transform='scale(1)'; e.currentTarget.style.boxShadow='none'}}>
                         <div className="me-4 flex-shrink-0">
-                          <img src={subject.image ? `http://localhost:8005${subject.image}` : '/default.png'} alt={subject.title} width="90" height="90" style={{ objectFit: 'cover', borderRadius: '12px', boxShadow: '0 4px 10px rgba(0,0,0,0.1)' }} />
+                          <img src={subject.image ? `${API_BASE_URL}${subject.image}` : '/default.png'} alt={subject.title} width="90" height="90" style={{ objectFit: 'cover', borderRadius: '12px', boxShadow: '0 4px 10px rgba(0,0,0,0.1)' }} />
                         </div>
                         <div className="flex-grow-1">
                           <h4 className="mb-2 fw-bold text-dark">{subject.title}</h4>

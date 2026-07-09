@@ -3,6 +3,7 @@ import { NavLink, useLocation, useNavigate } from 'react-router-dom';
 import { Home, Wrench, Gift, User, LogOut, Users, Info } from 'lucide-react';
 import { useAuth } from '../../context/AuthContext';
 import ThemeSelector from '../common/ThemeSelector';
+import { API_BASE_URL } from '../../config';
 
 const TopNavbar = () => {
   const { user, logout } = useAuth();
@@ -39,7 +40,7 @@ const TopNavbar = () => {
         <div className="bg-primary text-white rounded-circle d-flex align-items-center justify-content-center overflow-hidden flex-shrink-0" 
              style={{ width: isScrolled ? '36px' : '48px', height: isScrolled ? '36px' : '48px', transition: 'all 0.3s ease-in-out', border: '2px solid white' }}>
             {user?.avatar ? (
-              <img src={`http://localhost:8005${user.avatar}`} alt="Avatar" className="w-100 h-100 object-fit-cover" />
+              <img src={`${API_BASE_URL}${user.avatar}`} alt="Avatar" className="w-100 h-100 object-fit-cover" />
             ) : (
               <span className="fw-bold">{user?.first_name?.[0]}{user?.last_name?.[0]}</span>
             )}

@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useContext } from 'react';
 import { AuthContext } from '../../../context/AuthContext';
 import api from '../../../api/axios';
+import { API_BASE_URL } from '../../../config';
 import { MessageSquare, Send, Plus, User, Clock, ChevronDown, ChevronUp, Users } from 'lucide-react';
 import toast from 'react-hot-toast';
 
@@ -169,7 +170,7 @@ const Forum = () => {
                 
                 <div className="d-flex align-items-center justify-content-between small text-muted">
                   <div className="d-flex align-items-center mb-3">
-                    <img src={q.author?.avatar ? `http://localhost:8005${q.author.avatar}` : '/default-avatar.png'} alt="author" className="rounded-circle me-2" width="30" height="30" style={{objectFit: 'cover'}} />
+                    <img src={q.author?.avatar ? `${API_BASE_URL}${q.author.avatar}` : '/default-avatar.png'} alt="author" className="rounded-circle me-2" width="30" height="30" style={{objectFit: 'cover'}} />
                     <span className="fw-bold me-3">@{q.author?.username || q.author?.first_name}</span>
                     <span className="text-muted small d-flex align-items-center"><Clock size={14} className="me-1" /> {formatDate(q.created_at)}</span>
                   </div>
@@ -193,7 +194,7 @@ const Forum = () => {
                           <div className="d-flex justify-content-between mb-2">
                             <div className="d-flex align-items-center small">
                               {reply.author?.avatar ? (
-                                <img src={`http://localhost:8005${reply.author.avatar}`} alt="avatar" width="20" height="20" className="rounded-circle me-2 object-fit-cover" />
+                                <img src={`${API_BASE_URL}${reply.author.avatar}`} alt="avatar" width="20" height="20" className="rounded-circle me-2 object-fit-cover" />
                               ) : (
                                 <User size={14} className="me-1" />
                               )}

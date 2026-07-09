@@ -1,5 +1,6 @@
 import React, { createContext, useState, useEffect } from 'react';
 import axios from 'axios';
+import { API_BASE_URL } from '../config';
 
 export const AuthContext = createContext();
 
@@ -9,7 +10,7 @@ export const AuthProvider = ({ children }) => {
   const [error, setError] = useState(null);
 
   // Configure Axios
-  axios.defaults.baseURL = 'http://localhost:8005/api';
+  axios.defaults.baseURL = `${API_BASE_URL}/api`;
 
   useEffect(() => {
     // Check if token exists in localStorage

@@ -4,6 +4,7 @@ import { Book, Folder, FileText, Plus, Edit2, Trash2, ChevronDown, ChevronRight,
 import ActivityContentEditor from './ActivityContentEditor';
 import toast from 'react-hot-toast';
 import Swal from 'sweetalert2';
+import { API_BASE_URL } from '../../../config';
 
 const ContentManager = () => {
   const [content, setContent] = useState([]);
@@ -145,7 +146,7 @@ const ContentManager = () => {
                   <div className="d-flex align-items-center gap-3 cursor-pointer w-100" onClick={() => toggleSubject(subject.id)} style={{ cursor: 'pointer' }}>
                     {expandedSubjects[subject.id] ? <ChevronDown size={20} /> : <ChevronRight size={20} />}
                     {subject.image ? (
-                      <img src={`http://localhost:8005${subject.image}`} alt={subject.title} width="40" height="40" className="rounded object-fit-cover" />
+                      <img src={`${API_BASE_URL}${subject.image}`} alt={subject.title} width="40" height="40" className="rounded object-fit-cover" />
                     ) : (
                       <Book size={20} className="text-primary" />
                     )}
@@ -253,7 +254,7 @@ const ContentManager = () => {
                       />
                       {typeof formData.image === 'string' && formData.image && (
                         <div className="mt-2 small text-muted">
-                          Current image: <a href={`http://localhost:8005${formData.image}`} target="_blank" rel="noreferrer">View</a>
+                          Current image: <a href={`${API_BASE_URL}${formData.image}`} target="_blank" rel="noreferrer">View</a>
                         </div>
                       )}
                     </div>

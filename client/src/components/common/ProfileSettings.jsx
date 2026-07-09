@@ -2,6 +2,8 @@ import React, { useState, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { User, Mail, Phone, Camera, Save, AlertCircle, CheckCircle2, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import api from '../../../api/axios';
+import { API_BASE_URL } from '../../../config';
 
 const ProfileSettings = () => {
   const { user, updateProfile, logout } = useAuth();
@@ -20,7 +22,7 @@ const ProfileSettings = () => {
   });
   
   const [imageFile, setImageFile] = useState(null);
-  const [imagePreview, setImagePreview] = useState(user?.avatar ? `http://localhost:8005${user.avatar}` : null);
+  const [imagePreview, setImagePreview] = useState(user?.avatar ? `${API_BASE_URL}${user.avatar}` : null);
   
   const [status, setStatus] = useState({ type: '', message: '' });
   const [loading, setLoading] = useState(false);
