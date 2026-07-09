@@ -1,5 +1,6 @@
 require('dotenv').config();
 const { Sequelize } = require('sequelize');
+require('mysql2'); // Force Vercel to include the MySQL driver
 const initModels = require('../database/models/init-models');
 
 const sequelize = new Sequelize(
