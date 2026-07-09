@@ -168,14 +168,10 @@ const Forum = () => {
                 <p className="text-muted mb-3" style={{ whiteSpace: 'pre-wrap' }}>{q.content}</p>
                 
                 <div className="d-flex align-items-center justify-content-between small text-muted">
-                  <div className="d-flex align-items-center">
-                    {q.author?.avatar ? (
-                      <img src={`http://localhost:8005${q.author.avatar}`} alt="avatar" width="24" height="24" className="rounded-circle me-2 object-fit-cover" />
-                    ) : (
-                      <User size={16} className="me-1" />
-                    )}
-                    <span className="fw-bold me-3">{q.author?.first_name} {q.author?.last_name}</span>
-                    <Clock size={14} className="me-1" /> {formatDate(q.created_at)}
+                  <div className="d-flex align-items-center mb-3">
+                    <img src={q.author?.avatar ? `http://localhost:8005${q.author.avatar}` : '/default-avatar.png'} alt="author" className="rounded-circle me-2" width="30" height="30" style={{objectFit: 'cover'}} />
+                    <span className="fw-bold me-3">@{q.author?.username || q.author?.first_name}</span>
+                    <span className="text-muted small d-flex align-items-center"><Clock size={14} className="me-1" /> {formatDate(q.created_at)}</span>
                   </div>
                   <button 
                     className="btn btn-sm btn-light border-0 d-flex align-items-center bg-transparent text-primary"
@@ -201,12 +197,14 @@ const Forum = () => {
                               ) : (
                                 <User size={14} className="me-1" />
                               )}
-                              <span className="fw-bold text-dark">{reply.author?.first_name} {reply.author?.last_name}</span>
+                              <div>
+                                <span className="fw-bold text-dark">@{reply.author?.username || reply.author?.first_name}</span>
+                                <span className="text-muted small ms-2">{formatDate(reply.created_at)}</span>
+                              </div>
                               <span className={`badge ms-2 ${reply.author?.role === 'teacher' ? 'bg-primary' : 'bg-success'}`} style={{fontSize: '0.65rem'}}>
                                 {reply.author?.role === 'teacher' ? 'Educator' : 'Student'}
                               </span>
                             </div>
-                            <span className="small text-muted">{formatDate(reply.created_at)}</span>
                           </div>
                           <p className="mb-0 text-dark" style={{ whiteSpace: 'pre-wrap', fontSize: '0.95rem' }}>{reply.content}</p>
                         </div>

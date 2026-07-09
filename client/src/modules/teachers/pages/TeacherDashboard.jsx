@@ -162,7 +162,7 @@ const TeacherDashboard = () => {
                             #{idx + 1}
                           </span>
                           <div>
-                            <span className="fw-bold d-block text-dark">{student.name}</span>
+                            <span className="fw-bold d-block text-dark">{student.username || student.name}</span>
                             <span className="small text-muted">Level {student.level}</span>
                           </div>
                         </div>

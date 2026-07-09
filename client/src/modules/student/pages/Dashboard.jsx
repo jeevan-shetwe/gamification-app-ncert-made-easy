@@ -237,7 +237,7 @@ const StudentDashboard = () => {
                     <div className="position-absolute bg-secondary" style={{ width: '4px', height: '100%', left: '50%', transform: 'translateX(-50%)', opacity: 0.3, zIndex: 0 }}></div>
                     
                     {topicActivities.map((activity, index) => {
-                      const isLocked = index > 0 && !topicActivities[index - 1].completed;
+                      const isLocked = !activity.completed && index > 0 && topicActivities.slice(0, index).some(a => !a.completed);
                       
                       return (
                         <div key={activity.id} className={`glass-panel p-3 mb-4 text-center position-relative z-1 ${isLocked ? 'opacity-50' : ''}`} style={{ width: '80%', cursor: isLocked ? 'not-allowed' : 'pointer', border: activity.completed ? '2px solid #10b981' : (isLocked ? '1px solid rgba(255,255,255,0.1)' : '2px solid #3b82f6'), transition: 'transform 0.2s' }} onMouseOver={e => !isLocked && (e.currentTarget.style.transform='scale(1.02)')} onMouseOut={e => !isLocked && (e.currentTarget.style.transform='scale(1)')} onClick={() => !isLocked && navigate(`/games/activity/${activity.id}`)}>
@@ -247,12 +247,12 @@ const StudentDashboard = () => {
                               <h5 className="mb-0">{activity.title}</h5>
                             </div>
                             <div>
-                              {isLocked ? (
-                                <Lock size={24} className="text-muted" />
-                              ) : activity.completed ? (
+                              {activity.completed ? (
                                 <div className="text-success d-flex align-items-center">
                                   <Unlock size={20} className="me-2" /> Completed
                                 </div>
+                              ) : isLocked ? (
+                                <Lock size={24} className="text-muted" />
                               ) : (
                                 <button className="btn btn-primary btn-sm rounded-pill px-3">Start</button>
                               )}
@@ -309,7 +309,7 @@ const StudentDashboard = () => {
                 >
                   <div className="d-flex align-items-center">
                     <span className="badge bg-secondary me-3" style={{ fontSize: '1rem', width: '30px' }}>#{idx + 1}</span>
-                    <span className="fw-bold">{student.name}</span>
+                    <span className="fw-bold">{student.username || student.name}</span>
                   </div>
                   <span className="text-warning fw-bold">{student.xp} XP</span>
                 </motion.div>

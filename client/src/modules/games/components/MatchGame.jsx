@@ -115,12 +115,13 @@ const MatchGame = ({ activity, onComplete }) => {
               <motion.div 
                 key={i} 
                 whileHover={!isMatched ? { scale: 1.05 } : {}}
-                className={`glass-panel p-3 text-center fw-bold ${isMatched ? 'bg-success border-success' : isSelected ? 'bg-primary border-primary' : ''}`}
+                className={`p-3 text-center fw-bold rounded ${!isMatched && !isSelected ? 'glass-panel' : ''} ${isMatched ? 'bg-success text-white' : isSelected ? 'text-white' : ''}`}
                 style={{ 
                   width: '100%', 
                   cursor: isMatched ? 'default' : 'pointer',
                   opacity: isMatched ? 0.6 : 1,
-                  border: isSelected ? '2px solid #3b82f6' : (isMatched ? '2px solid #10b981' : '1px solid rgba(255,255,255,0.1)')
+                  backgroundColor: isSelected ? '#a855f7' : '',
+                  border: isSelected ? '2px solid #9333ea' : (isMatched ? '2px solid #10b981' : '1px solid rgba(255,255,255,0.1)')
                 }} 
                 onClick={() => handleLeftClick(item)}
               >
@@ -139,7 +140,7 @@ const MatchGame = ({ activity, onComplete }) => {
               <motion.div 
                 key={i} 
                 whileHover={!isMatched ? { scale: 1.05 } : {}}
-                className={`glass-panel p-3 text-center fw-bold ${isMatched ? 'bg-success border-success' : ''}`}
+                className={`p-3 text-center fw-bold rounded ${!isMatched ? 'glass-panel' : 'bg-success text-white'}`}
                 style={{ 
                   width: '100%', 
                   cursor: isMatched ? 'default' : 'pointer',

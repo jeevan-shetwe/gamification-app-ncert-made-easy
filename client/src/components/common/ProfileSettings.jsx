@@ -15,6 +15,7 @@ const ProfileSettings = () => {
   const [formData, setFormData] = useState({
     first_name: user?.first_name || '',
     last_name: user?.last_name || '',
+    username: user?.username || '',
     phone: user?.phone || '',
   });
   
@@ -67,6 +68,7 @@ const ProfileSettings = () => {
       const data = new FormData();
       data.append('first_name', formData.first_name);
       data.append('last_name', formData.last_name);
+      data.append('username', formData.username);
       data.append('phone', formData.phone);
       if (imageFile) {
         data.append('avatar', imageFile);
@@ -162,6 +164,23 @@ const ProfileSettings = () => {
                   className="form-control border-start-0 ps-0" 
                   value={formData.last_name}
                   onChange={handleChange}
+                />
+              </div>
+            </div>
+
+            <div className="col-md-6">
+              <label className="form-label text-muted small fw-semibold">Username</label>
+              <div className="input-group">
+                <span className="input-group-text bg-white text-muted border-end-0">
+                  @
+                </span>
+                <input 
+                  type="text" 
+                  name="username"
+                  className="form-control border-start-0 ps-0" 
+                  value={formData.username}
+                  onChange={handleChange}
+                  required
                 />
               </div>
             </div>

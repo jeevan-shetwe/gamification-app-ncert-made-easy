@@ -53,10 +53,8 @@ const TeacherNavbar = () => {
           transition: 'all 0.3s ease-in-out',
           whiteSpace: 'nowrap'
         }}>
-          <h6 className="mb-0 fw-bold text-dark">{user?.first_name} {user?.last_name}</h6>
-          <span className="text-success fw-bold" style={{ fontSize: '0.75rem' }}>
-            Educator
-          </span>
+          <h6 className="mb-0 fw-bold text-dark">@{user?.username || user?.first_name}</h6>
+          <span className="text-muted small text-capitalize">{user?.role}</span>
         </div>
       </div>
 

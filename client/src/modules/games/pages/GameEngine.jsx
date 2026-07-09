@@ -168,7 +168,7 @@ const GameEngine = () => {
                 )}
                 
                 <div className="d-flex justify-content-center gap-3">
-                  <button className="btn btn-outline-light px-4" onClick={() => navigate('/student')}>
+                  <button className="btn btn-outline-primary px-4 fw-bold" onClick={() => navigate('/student')}>
                     Return to Map
                   </button>
                   {activity.next_activity_id && resultData.passed && (

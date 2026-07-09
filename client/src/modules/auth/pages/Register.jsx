@@ -17,6 +17,7 @@ const Register = () => {
   const [formData, setFormData] = useState({
     first_name: '',
     last_name: '',
+    username: '',
     email: '',
     password: '',
     role: 'student'
@@ -71,6 +72,10 @@ const Register = () => {
               <label className="form-label">Last Name</label>
               <input type="text" name="last_name" className="form-control" value={formData.last_name} onChange={handleChange} placeholder="Last Name" />
             </div>
+          </div>
+          <div className="mb-3">
+            <label className="form-label">Username</label>
+            <input type="text" name="username" className="form-control" value={formData.username} onChange={handleChange} placeholder="Choose a unique username" required />
           </div>
           <div className="mb-3">
             <label className="form-label">Email address</label>

@@ -40,7 +40,13 @@ const Login = () => {
       else if (user.role === 'teacher') navigate('/teacher');
       else navigate('/student');
     } catch (err) {
-      setError(err.response?.data?.message || 'Failed to login');
+      const errorMsg = err.response?.data?.message || 'Failed to login';
+      setError(errorMsg);
+      if (err.response?.status === 403 && errorMsg.toLowerCase().includes('verify')) {
+        setTimeout(() => {
+          navigate('/verify-otp', { state: { email } });
+        }, 2000);
+      }
     } finally {
       setLoading(false);
     }
