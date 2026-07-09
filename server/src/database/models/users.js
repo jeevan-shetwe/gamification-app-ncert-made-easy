@@ -38,7 +38,7 @@ module.exports = function(sequelize, DataTypes) {
       allowNull: true
     },
     avatar: {
-      type: DataTypes.STRING(255),
+      type: DataTypes.TEXT('long'),
       allowNull: true
     },
     is_active: {

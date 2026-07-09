@@ -245,9 +245,9 @@ const updateProfile = async (req, res) => {
     if (phone) user.phone = phone;
 
     if (req.file) {
-      // The image is saved in uploads/profiles
-      // We will store the path relative to the server so frontend can fetch it
-      user.avatar = `/uploads/profiles/${req.file.filename}`;
+      // Store image as base64 string directly in the database
+      const base64Image = req.file.buffer.toString('base64');
+      user.avatar = `data:${req.file.mimetype};base64,${base64Image}`;
     }
 
     await user.save();

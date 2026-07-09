@@ -68,7 +68,8 @@ exports.createSubject = async (req, res) => {
     let image = req.body.image; // Fallback to body.image if provided (for backward compatibility)
     
     if (req.file) {
-      image = `/uploads/subjects/${req.file.filename}`;
+      const base64Image = req.file.buffer.toString('base64');
+      image = `data:${req.file.mimetype};base64,${base64Image}`;
     }
 
     const subject = await models.subjects.create({ title, description, image });
@@ -84,7 +85,8 @@ exports.updateSubject = async (req, res) => {
     let image = req.body.image;
     
     if (req.file) {
-      image = `/uploads/subjects/${req.file.filename}`;
+      const base64Image = req.file.buffer.toString('base64');
+      image = `data:${req.file.mimetype};base64,${base64Image}`;
     }
 
     // Only update image if it was provided either via file or body
