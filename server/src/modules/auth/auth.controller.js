@@ -22,11 +22,16 @@ const transporter = nodemailer.createTransport({
 
 const register = async (req, res) => {
   try {
-    const { first_name, last_name, email, password, role } = req.body;
+    const { first_name, last_name, username, email, password, role } = req.body;
 
     const existingUser = await models.users.findOne({ where: { email } });
     if (existingUser) {
       return res.status(400).json({ message: 'Email is already registered' });
+    }
+
+    const existingUsername = await models.users.findOne({ where: { username } });
+    if (existingUsername) {
+      return res.status(400).json({ message: 'Username is already taken' });
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
@@ -37,6 +42,7 @@ const register = async (req, res) => {
     const newUser = await models.users.create({
       first_name,
       last_name,
+      username,
       email,
       password: hashedPassword,
       role: role || 'student',
@@ -202,6 +208,7 @@ const login = async (req, res) => {
         id: user.id,
         first_name: user.first_name,
         last_name: user.last_name,
+        username: user.username,
         email: user.email,
         role: user.role,
         avatar: user.avatar,
@@ -218,11 +225,19 @@ const login = async (req, res) => {
 const updateProfile = async (req, res) => {
   try {
     const userId = req.user.id;
-    const { first_name, last_name, phone } = req.body;
+    const { first_name, last_name, username, phone } = req.body;
     
     const user = await models.users.findByPk(userId);
     if (!user) {
       return res.status(404).json({ message: 'User not found' });
+    }
+
+    if (username && username !== user.username) {
+      const existing = await models.users.findOne({ where: { username } });
+      if (existing) {
+        return res.status(400).json({ message: 'Username is already taken' });
+      }
+      user.username = username;
     }
 
     if (first_name) user.first_name = first_name;
@@ -243,6 +258,7 @@ const updateProfile = async (req, res) => {
         id: user.id,
         first_name: user.first_name,
         last_name: user.last_name,
+        username: user.username,
         email: user.email,
         role: user.role,
         phone: user.phone,

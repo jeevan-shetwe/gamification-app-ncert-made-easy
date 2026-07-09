@@ -16,6 +16,10 @@ exports.requireAuth = async (req, res, next) => {
       return res.status(401).json({ success: false, message: 'Invalid token user' });
     }
 
+    if (!user.is_verified) {
+      return res.status(403).json({ success: false, message: 'Please verify your account using OTP' });
+    }
+
     req.user = user;
     next();
   } catch (error) {

@@ -19,6 +19,11 @@ module.exports = function(sequelize, DataTypes) {
       type: DataTypes.STRING(100),
       allowNull: true
     },
+    username: {
+      type: DataTypes.STRING(50),
+      allowNull: false,
+      unique: "username"
+    },
     email: {
       type: DataTypes.STRING(150),
       allowNull: false,
@@ -75,6 +80,14 @@ module.exports = function(sequelize, DataTypes) {
         using: "BTREE",
         fields: [
           { name: "email" },
+        ]
+      },
+      {
+        name: "username",
+        unique: true,
+        using: "BTREE",
+        fields: [
+          { name: "username" },
         ]
       },
     ]
