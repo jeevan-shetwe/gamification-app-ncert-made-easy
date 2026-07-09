@@ -2,8 +2,8 @@ import React, { useState, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
 import { User, Mail, Phone, Camera, Save, AlertCircle, CheckCircle2, LogOut } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
-import api from '../../../api/axios';
-import { API_BASE_URL } from '../../../config';
+import api from '../../api/axios';
+import { API_BASE_URL } from '../../config';
 
 const ProfileSettings = () => {
   const { user, updateProfile, logout } = useAuth();
